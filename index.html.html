@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emerald Digital Academy Premium CBT</title>
+<style>
+:root{
+  --emerald:#047857;--emerald2:#065f46;--gold:#f59e0b;--red:#dc2626;--blue:#2563eb;--green:#16a34a;--yellow:#facc15;--grey:#e5e7eb;--ink:#0f172a;--muted:#64748b;--card:rgba(255,255,255,.88);--shadow:0 22px 60px rgba(2,44,34,.18)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(135deg,#ecfdf5 0%,#f8fafc 48%,#fff7ed 100%);color:var(--ink)}
+button,input{font:inherit}
+button{border:0;cursor:pointer;border-radius:14px;padding:12px 16px;font-weight:800;transition:.2s transform,.2s box-shadow,.2s opacity}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(135deg,var(--emerald),var(--emerald2));color:white;box-shadow:0 10px 24px rgba(4,120,87,.25)}
+.secondary{background:#eef2f7;color:#0f172a}
+.danger{background:linear-gradient(135deg,#ef4444,#991b1b);color:white;box-shadow:0 10px 24px rgba(220,38,38,.28)}
+.hero{background:radial-gradient(circle at top left,rgba(251,191,36,.3),transparent 34%),linear-gradient(135deg,#064e3b,#047857 55%,#022c22);color:white;padding:34px 18px 110px;border-bottom-left-radius:36px;border-bottom-right-radius:36px;box-shadow:var(--shadow)}
+.wrap{max-width:1180px;margin:auto}
+.brand{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(32px,5vw,58px);line-height:1;margin:0 0 12px}
+.sub{max-width:850px;color:#d1fae5;font-size:17px;line-height:1.6}
+.creator{margin-top:12px;color:#fef3c7;font-weight:800}
+.container{max-width:1180px;margin:-76px auto 40px;padding:0 16px}
+body.compact-mode .hero{display:block}
+body.compact-mode .container{margin:24px auto 40px;padding:0 16px}
+body.compact-mode .dashboard{position:sticky;top:0}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(18px);border-radius:26px;box-shadow:var(--shadow);padding:24px}
+.hidden{display:none!important}
+.start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.bank{border:2px solid #d1fae5;background:white;border-radius:22px;padding:18px;cursor:pointer;transition:.2s}
+.bank:hover,.bank.selected{border-color:var(--emerald);box-shadow:0 14px 32px rgba(4,120,87,.16);transform:translateY(-2px)}
+.bank h3{margin:0 0 8px;color:#064e3b}
+.meta,.small{color:var(--muted);font-size:14px;line-height:1.5}
+.input-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:18px}
+input{border:1px solid #cbd5e1;border-radius:14px;padding:13px 14px;outline:0;background:white}
+input:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(4,120,87,.1)}
+.dashboard{position:sticky;top:0;z-index:50;background:rgba(6,78,59,.94);color:white;backdrop-filter:blur(16px);box-shadow:0 14px 35px rgba(2,44,34,.22)}
+.dash-inner{max-width:1180px;margin:auto;padding:12px 16px;display:grid;grid-template-columns:1.2fr .8fr .9fr auto auto;gap:12px;align-items:center}
+.dash-item{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 12px}
+.dash-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#bbf7d0;font-weight:900}
+.timer{font-size:26px;font-weight:950;color:#fef3c7;text-align:center}
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:18px}
+.question-card{min-height:470px}
+.qtext{font-size:22px;line-height:1.45;font-weight:850;margin:4px 0 22px;color:#052e16}
+.option{display:flex;gap:12px;align-items:flex-start;background:white;border:2px solid #e2e8f0;border-radius:18px;padding:14px;margin:11px 0;cursor:pointer;transition:.18s}
+.option:hover{border-color:#86efac;transform:translateX(2px)}
+.option.selected{border-color:var(--emerald);background:#dcfce7;box-shadow:0 10px 24px rgba(22,163,74,.13)}
+.letter{min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e5e7eb;font-weight:950}
+.option.selected .letter{background:var(--emerald);color:white}
+.move-row{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.palette{position:sticky;top:94px;align-self:start}
+.palette h3{margin:0 0 6px;color:#064e3b}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:13px}
+.pbtn{aspect-ratio:1;padding:0;border-radius:13px;background:var(--grey);color:#111827;font-weight:950}
+.pbtn.visited{background:var(--yellow);color:#422006}
+.pbtn.answered{background:var(--green);color:white}
+.pbtn.current{background:var(--blue)!important;color:white!important;outline:3px solid rgba(37,99,235,.2)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.key{font-size:12px;background:#f8fafc;border-radius:12px;padding:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#78350f;padding:13px;border-radius:16px;margin-top:14px}
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+.stat{background:white;border:1px solid #d1fae5;border-radius:20px;padding:16px;text-align:center}
+.stat b{display:block;font-size:30px;color:#047857}
+.review-item{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:18px;margin:14px 0}
+.review-item.correct{border-left:7px solid var(--green)}
+.review-item.wrong{border-left:7px solid var(--red)}
+.review-item.unanswered{border-left:7px solid var(--gold)}
+.ans{padding:10px 12px;border-radius:13px;margin:7px 0;background:#f1f5f9}
+.ans.good{background:#dcfce7;border:1px solid #86efac}
+.ans.bad{background:#fee2e2;border:1px solid #fca5a5}
+.explain{background:#fffbeb;border:1px solid #fde68a;padding:13px;border-radius:15px;margin-top:10px;line-height:1.5}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.68);display:grid;place-items:center;z-index:100;padding:18px}
+.modalbox{background:white;border-radius:26px;max-width:520px;width:100%;padding:24px;box-shadow:var(--shadow)}
+.modalbox h3{margin:0 0 12px;color:#064e3b}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
+.footer{text-align:center;color:#065f46;padding:26px 10px;font-weight:700}
+@media(max-width:980px){.dash-inner{grid-template-columns:1fr 1fr}.dash-inner .danger{grid-column:1/-1}.exam-grid{grid-template-columns:1fr}.palette{position:static}.start-grid{grid-template-columns:1fr}.input-row{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hero{border-radius:0 0 24px 24px;padding-bottom:90px}.card{padding:18px;border-radius:22px}.dash-inner{grid-template-columns:1fr}.timer{text-align:left}.pgrid{grid-template-columns:repeat(5,1fr)}.qtext{font-size:19px}.move-row{flex-direction:column}.move-row button{width:100%}.summary{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="badge">Emerald Digital Academy Premium CBT</span><span class="badge">Phase 1 Preview Build</span></div>
+    <h1>Emerald Digital Academy Premium CBT</h1>
+    <div class="sub">A premium Nigerian Civil Service Promotion Examination simulation for GL 7–16 officers. This Phase 1 build implements the complete CBT UI, timer, navigation, palette, dashboard, submission flow, sample question banks, scoring, and review system.</div>
+    <div class="creator">Created by: Jacinta Njideka Ewuzie • Powered by Emerald Digital Academy in partnership with Team Catalyst</div>
+  </div>
+</header>
+
+<div id="dashboard" class="dashboard hidden">
+  <div class="dash-inner">
+    <div class="dash-item"><span class="dash-label">Candidate</span><b id="dashName">Candidate</b></div>
+    <div class="dash-item"><span class="dash-label">Grade Level</span><b id="dashGrade">GL</b></div>
+    <div class="dash-item"><span class="dash-label">Progress</span><b id="dashProgress">0/50 Answered</b></div>
+    <div class="dash-item timer" id="dashTimer">25:00</div>
+    <button id="submitTopBtn" class="danger">Finish Exam</button>
+  </div>
+</div>
+
+<main class="container">
+  <section id="startScreen" class="card">
+    <h2>Candidate Access</h2>
+    <p class="meta">Enter candidate details and select a grade-level bank. Phase 1 is a test version: restart is allowed, fixed expiry is not enforced, and one-attempt lock is deferred to Phase 2.</p>
+    <div class="start-grid" id="bankCards"></div>
+    <div class="input-row">
+      <input id="candidateName" placeholder="Candidate full name" autocomplete="name" />
+      <input id="sessionPassword" placeholder="Session password: premium" />
+      <button id="startBtn" class="primary">Start Test</button>
+    </div>
+    <div class="notice">Test Version: restart is allowed, refresh is allowed, and live locks are disabled. Full live one-attempt, hard cutoff, and review-expiry controls will be added only after confirmation.</div>
+  </section>
+
+  <section id="examScreen" class="hidden">
+    <div class="exam-grid">
+      <article class="card question-card">
+        <div class="meta" id="questionMeta"></div>
+        <div class="qtext" id="questionText"></div>
+        <div id="optionsBox"></div>
+        <div class="move-row">
+          <button class="secondary" id="prevBtn">Previous</button>
+          <button class="secondary" id="nextBtn">Next</button>
+        </div>
+      </article>
+      <aside class="card palette">
+        <h3>Question Palette</h3>
+        <p class="small">Use the palette to jump directly to any question. Colour status updates instantly.</p>
+        <div class="pgrid" id="paletteGrid"></div>
+        <div class="legend">
+          <div class="key"><span class="dot" style="background:#e5e7eb"></span>Not Visited</div>
+          <div class="key"><span class="dot" style="background:#facc15"></span>Visited</div>
+          <div class="key"><span class="dot" style="background:#16a34a"></span>Answered</div>
+          <div class="key"><span class="dot" style="background:#2563eb"></span>Current</div>
+        </div>
+        <button class="secondary" id="restartBtn" style="width:100%;margin-top:16px">Restart Preview</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="reviewScreen" class="card hidden"></section>
+</main>
+
+<footer class="footer">Emerald Digital Academy Premium CBT • Phase 1 Development Build</footer>
+
+<div id="submitModal" class="modal hidden">
+  <div class="modalbox">
+    <h3>Confirm Final Submission</h3>
+    <div id="submitSummary"></div>
+    <div class="notice">After submission, this Phase 1 preview will show the full review. Phase 2 will enforce one-attempt lock and 5-minute review expiry.</div>
+    <div class="modal-actions">
+      <button class="secondary" id="returnBtn">Return to Exam</button>
+      <button class="danger" id="confirmSubmitBtn">Submit Examination</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CONFIG={
+  platformName:"Emerald Digital Academy",
+  header:"Emerald Digital Academy Premium CBT",
+  creator:"Jacinta Njideka Ewuzie",
+  poweredBy:"Emerald Digital Academy in partnership with Team Catalyst",
+  sessionPassword:"premium",
+  examDurationMinutes:25,
+  reviewDurationMinutes:5,
+  phase:"TEST_VERSION_PHASE_1",
+  phase2LocksEnabled:false,
+  examStartTime:"2026-06-02T20:00:00+01:00",
+  examHardCutoff:"2026-06-02T20:45:00+01:00"
+};
+
+const bankProfiles={
+  "GL 7–10":{title:"Operational / Technical Level",focus:"Foundational knowledge, routine procedures, basic application, standard compliance, and practical task execution."},
+  "GL 12–14":{title:"Supervisory / Analytical Level",focus:"Supervision, interpretation, compliance judgement, workflow management, moderate scenario analysis, and problem-solving."},
+  "GL 15–16":{title:"Strategic / Executive Governance Level",focus:"Leadership judgement, institutional risk, accountability systems, ethical pressure, policy interpretation, control failures, and strategic oversight."}
+};
+
+const QUESTION_BANK=[
+  {
+    "id": "EH-GL710-61",
+    "gradeLevel": "GL 7–10",
+    "question": "Flooding from converted drainage channels. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Increased risk of injury, displacement, contamination, and disease outbreaks",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Increased risk of injury, displacement, contamination, and disease outbreaks",
+    "explanation": "Obstructed drainage can worsen flooding and expose residents to contaminated water and disease risks."
+  },
+  {
+    "id": "EH-GL710-62",
+    "gradeLevel": "GL 7–10",
+    "question": "School canteen inspection despite no complaints. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Preventive public health protection",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Preventive public health protection",
+    "explanation": "Food safety inspection is preventive and controls risks before illness occurs."
+  },
+  {
+    "id": "EH-GL710-63",
+    "gradeLevel": "GL 7–10",
+    "question": "Borehole less than 10 metres from ageing septic tank after rainfall. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Restrict the borehole from drinking use, provide alternative safe water, and commence sanitary investigation",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Restrict the borehole from drinking use, provide alternative safe water, and commence sanitary investigation",
+    "explanation": "Immediate action prevents further exposure while water safety is investigated."
+  },
+  {
+    "id": "EH-GL710-64",
+    "gradeLevel": "GL 7–10",
+    "question": "Major market wants to keep refuse for two weeks. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The public health risks of prolonged waste accumulation",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The public health risks of prolonged waste accumulation",
+    "explanation": "Accumulated waste attracts vectors, odour and disease risks."
+  },
+  {
+    "id": "EH-GL710-65",
+    "gradeLevel": "GL 7–10",
+    "question": "Tuberculous lesions found during meat inspection. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Established meat inspection standards and public health risk assessment",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Established meat inspection standards and public health risk assessment",
+    "explanation": "Meat decisions must be based on recognised standards and consumer risk."
+  },
+  {
+    "id": "EH-GL710-66",
+    "gradeLevel": "GL 7–10",
+    "question": "Factory smoke close to limits but not exceeded. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Continue monitoring and require practicable pollution prevention measures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Continue monitoring and require practicable pollution prevention measures",
+    "explanation": "Preventive action should not wait for exceedance of limits."
+  },
+  {
+    "id": "EH-GL710-67",
+    "gradeLevel": "GL 7–10",
+    "question": "Central sewage overflow in new estate. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Require assessment of the sewage system and immediate corrective measures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Require assessment of the sewage system and immediate corrective measures",
+    "explanation": "Sewage overflow is a serious sanitation hazard."
+  },
+  {
+    "id": "EH-GL710-68",
+    "gradeLevel": "GL 7–10",
+    "question": "Compliant food company now discharging untreated wastewater. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The current violation should be addressed, while compliance history may be considered",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The current violation should be addressed, while compliance history may be considered",
+    "explanation": "Good history does not remove responsibility for current breach."
+  },
+  {
+    "id": "EH-GL710-69",
+    "gradeLevel": "GL 7–10",
+    "question": "School toilets function but handwashing facilities are broken. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The risk of communicable disease transmission among pupils",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The risk of communicable disease transmission among pupils",
+    "explanation": "Handwashing prevents disease, especially among children."
+  },
+  {
+    "id": "EH-GL710-70",
+    "gradeLevel": "GL 7–10",
+    "question": "Food outlet uses worn water containers. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The water handling process should be assessed because contamination may occur during transport and storage",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The water handling process should be assessed because contamination may occur during transport and storage",
+    "explanation": "Food safety includes safe water transport and storage."
+  },
+  {
+    "id": "EH-GL710-71",
+    "gradeLevel": "GL 7–10",
+    "question": "Illegal structures block drainage despite hardship claims. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Public health and safety risks caused by continued drainage obstruction",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Public health and safety risks caused by continued drainage obstruction",
+    "explanation": "Life and public health should guide enforcement."
+  },
+  {
+    "id": "EH-GL710-72",
+    "gradeLevel": "GL 7–10",
+    "question": "Condemned carcasses kept near approved meat. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Unfit meat may enter or contaminate the food supply chain",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Unfit meat may enter or contaminate the food supply chain",
+    "explanation": "Condemned meat must be separated and controlled."
+  },
+  {
+    "id": "EH-GL710-73",
+    "gradeLevel": "GL 7–10",
+    "question": "Waste contractor misses evacuation for ten days. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Assess the health risk and require immediate corrective action while considering documented operational challenges",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Assess the health risk and require immediate corrective action while considering documented operational challenges",
+    "explanation": "Operational difficulty does not remove public health risk."
+  },
+  {
+    "id": "EH-GL710-74",
+    "gradeLevel": "GL 7–10",
+    "question": "Dust complaints despite legal emissions. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Investigate the nuisance and identify practicable dust-control measures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Investigate the nuisance and identify practicable dust-control measures",
+    "explanation": "Compliance with limits does not eliminate nuisance concerns."
+  },
+  {
+    "id": "EH-GL710-75",
+    "gradeLevel": "GL 7–10",
+    "question": "Water vendor treatment equipment not serviced. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The reliability of treatment processes and possible risk to consumers",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The reliability of treatment processes and possible risk to consumers",
+    "explanation": "Treatment failure can expose consumers to unsafe water."
+  },
+  {
+    "id": "EH-GL710-76",
+    "gradeLevel": "GL 7–10",
+    "question": "Operator wants monitoring reports confidential. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Environmental information affecting public health should be accessible through appropriate regulatory processes",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Environmental information affecting public health should be accessible through appropriate regulatory processes",
+    "explanation": "Transparency supports accountability and public health protection."
+  },
+  {
+    "id": "EH-GL710-77",
+    "gradeLevel": "GL 7–10",
+    "question": "Unofficial dump linked to diarrhoeal disease and vectors. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Conduct a comprehensive environmental health assessment and eliminate the source of exposure",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Conduct a comprehensive environmental health assessment and eliminate the source of exposure",
+    "explanation": "The environmental source must be addressed."
+  },
+  {
+    "id": "EH-GL710-78",
+    "gradeLevel": "GL 7–10",
+    "question": "School increases enrolment without sanitation expansion. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Greater pressure on sanitation, water supply, and hygiene facilities",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Greater pressure on sanitation, water supply, and hygiene facilities",
+    "explanation": "Overcrowding can overwhelm WASH facilities."
+  },
+  {
+    "id": "EH-GL710-79",
+    "gradeLevel": "GL 7–10",
+    "question": "Clean restaurant fails cold-chain temperatures. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Food safety risks remain despite favourable customer perception",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Food safety risks remain despite favourable customer perception",
+    "explanation": "Temperature control is critical for perishable food safety."
+  },
+  {
+    "id": "EH-GL710-80",
+    "gradeLevel": "GL 7–10",
+    "question": "Meat processed before post-mortem inspection. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "It increases the likelihood of unsafe meat entering the food chain",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "It increases the likelihood of unsafe meat entering the food chain",
+    "explanation": "Inspection prevents unsafe meat reaching consumers."
+  },
+  {
+    "id": "EH-GL710-81",
+    "gradeLevel": "GL 7–10",
+    "question": "Facility bypasses pollution control at night. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The seriousness, duration, and environmental impact of the violation",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The seriousness, duration, and environmental impact of the violation",
+    "explanation": "Enforcement should reflect impact and seriousness."
+  },
+  {
+    "id": "EH-GL710-82",
+    "gradeLevel": "GL 7–10",
+    "question": "Flooded shallow wells appear clear. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Recommend testing and protective measures before consumption",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Recommend testing and protective measures before consumption",
+    "explanation": "Flood contamination may be invisible."
+  },
+  {
+    "id": "EH-GL710-83",
+    "gradeLevel": "GL 7–10",
+    "question": "Market wants refuse collection every five days. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Potential environmental health consequences of prolonged waste accumulation",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Potential environmental health consequences of prolonged waste accumulation",
+    "explanation": "Schedules should protect public health."
+  },
+  {
+    "id": "EH-GL710-84",
+    "gradeLevel": "GL 7–10",
+    "question": "Wastewater flows across pedestrian walkways. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Exposure to unsanitary conditions and possible disease transmission",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Exposure to unsanitary conditions and possible disease transmission",
+    "explanation": "Wastewater in public areas exposes people to pathogens."
+  },
+  {
+    "id": "EH-GL710-85",
+    "gradeLevel": "GL 7–10",
+    "question": "Facility says prevention unnecessary below limits. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Pollution prevention remains important for maintaining compliance and reducing future risks",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Pollution prevention remains important for maintaining compliance and reducing future risks",
+    "explanation": "Prevention sustains compliance and avoids incidents."
+  },
+  {
+    "id": "EH-GL710-86",
+    "gradeLevel": "GL 7–10",
+    "question": "Hazardous waste records do not match disposal quantities. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Possible weaknesses in waste accountability and control systems",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Possible weaknesses in waste accountability and control systems",
+    "explanation": "Tracking prevents illegal disposal."
+  },
+  {
+    "id": "EH-GL710-87",
+    "gradeLevel": "GL 7–10",
+    "question": "Infectious hospital waste transported with domestic waste. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Potential cross-contamination and exposure to infectious materials",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Potential cross-contamination and exposure to infectious materials",
+    "explanation": "Mixing infectious waste exposes workers and public."
+  },
+  {
+    "id": "EH-GL710-88",
+    "gradeLevel": "GL 7–10",
+    "question": "Food vendors beside untreated wastewater drain. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The potential for contamination and future public health risk",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The potential for contamination and future public health risk",
+    "explanation": "Absence of illness does not remove risk."
+  },
+  {
+    "id": "EH-GL710-89",
+    "gradeLevel": "GL 7–10",
+    "question": "Wetland conversion to estate. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Future flood risk and loss of important ecosystem functions",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Future flood risk and loss of important ecosystem functions",
+    "explanation": "Wetlands support drainage and flood control."
+  },
+  {
+    "id": "EH-GL710-90",
+    "gradeLevel": "GL 7–10",
+    "question": "Abattoir wants reduced sanitation without outbreaks. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Routine sanitation is a preventive requirement regardless of outbreak history",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Routine sanitation is a preventive requirement regardless of outbreak history",
+    "explanation": "Sanitation prevents contamination before outbreaks."
+  },
+  {
+    "id": "EH-GL710-91",
+    "gradeLevel": "GL 7–10",
+    "question": "Structures erected within drainage channel. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Increased flood risk and associated public health hazards",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Increased flood risk and associated public health hazards",
+    "explanation": "Obstruction increases flood-related risks."
+  },
+  {
+    "id": "EH-GL710-92",
+    "gradeLevel": "GL 7–10",
+    "question": "Refuse remains uncollected beyond schedule. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Evaluate contractor performance and require corrective measures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Evaluate contractor performance and require corrective measures",
+    "explanation": "Service failures should be assessed and corrected."
+  },
+  {
+    "id": "EH-GL710-93",
+    "gradeLevel": "GL 7–10",
+    "question": "Traders dump refuse into drains. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Increased flooding, vector breeding, and environmental pollution",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Increased flooding, vector breeding, and environmental pollution",
+    "explanation": "Waste obstructs drains and creates health risks."
+  },
+  {
+    "id": "EH-GL710-94",
+    "gradeLevel": "GL 7–10",
+    "question": "Healthcare infectious waste mixed with domestic waste. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Risk of exposure to infectious materials",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Risk of exposure to infectious materials",
+    "explanation": "Mixing infectious and domestic waste increases risk."
+  },
+  {
+    "id": "EH-GL710-95",
+    "gradeLevel": "GL 7–10",
+    "question": "Rodent infestation from overflowing bins. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Improve sanitation and waste management practices",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Improve sanitation and waste management practices",
+    "explanation": "Rodents are sustained by poor environmental conditions."
+  },
+  {
+    "id": "EH-GL710-96",
+    "gradeLevel": "GL 7–10",
+    "question": "Waste separation programme. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Reduce the amount of waste requiring final disposal and improve resource recovery",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Reduce the amount of waste requiring final disposal and improve resource recovery",
+    "explanation": "Separation supports recycling and disposal reduction."
+  },
+  {
+    "id": "EH-GL710-97",
+    "gradeLevel": "GL 7–10",
+    "question": "Public convenience has poor water and cleaning. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Increased disease transmission among users",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Increased disease transmission among users",
+    "explanation": "Poor sanitation spreads communicable disease."
+  },
+  {
+    "id": "EH-GL710-98",
+    "gradeLevel": "GL 7–10",
+    "question": "Waste contractor asks to reduce collection frequency. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Protection of public health and environmental quality",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Protection of public health and environmental quality",
+    "explanation": "Waste standards protect health and environment."
+  },
+  {
+    "id": "EH-GL710-99",
+    "gradeLevel": "GL 7–10",
+    "question": "Restaurants discharge wastewater into drains. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Increased environmental contamination and disease risks",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Increased environmental contamination and disease risks",
+    "explanation": "Untreated wastewater spreads pathogens."
+  },
+  {
+    "id": "EH-GL710-100",
+    "gradeLevel": "GL 7–10",
+    "question": "School food vendors lack health certification. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Potential food safety risks arising from inadequate health screening",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Potential food safety risks arising from inadequate health screening",
+    "explanation": "Certification supports safe food handling."
+  },
+  {
+    "id": "EH-GL710-101",
+    "gradeLevel": "GL 7–10",
+    "question": "Digital platform for dumping and nuisance reports. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Faster reporting, tracking, and response to environmental complaints",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Faster reporting, tracking, and response to environmental complaints",
+    "explanation": "Digital systems improve responsiveness and accountability."
+  },
+  {
+    "id": "EH-GL710-102",
+    "gradeLevel": "GL 7–10",
+    "question": "Hazardous waste transport lacks origin/destination records. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Absence of traceability and accountability for hazardous waste movement",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Absence of traceability and accountability for hazardous waste movement",
+    "explanation": "Hazardous waste must be traceable."
+  },
+  {
+    "id": "EH-GL710-103",
+    "gradeLevel": "GL 7–10",
+    "question": "Traders ignore compliance notices. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Escalate enforcement action in accordance with regulatory procedures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Escalate enforcement action in accordance with regulatory procedures",
+    "explanation": "Ignored notices may require stronger enforcement."
+  },
+  {
+    "id": "EH-GL710-104",
+    "gradeLevel": "GL 7–10",
+    "question": "Drain clearing only before rainy season. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "It relies largely on reactive action rather than continuous prevention",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "It relies largely on reactive action rather than continuous prevention",
+    "explanation": "Flood prevention needs year-round management."
+  },
+  {
+    "id": "EH-GL710-105",
+    "gradeLevel": "GL 7–10",
+    "question": "Needle-stick injuries among waste handlers. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Strengthening segregation and safe containment of sharps",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Strengthening segregation and safe containment of sharps",
+    "explanation": "Sharps management reduces injuries and infections."
+  },
+  {
+    "id": "EH-GL710-106",
+    "gradeLevel": "GL 7–10",
+    "question": "Low participation in recycling despite campaigns. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Whether residents understand and can conveniently participate in the programme",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Whether residents understand and can conveniently participate in the programme",
+    "explanation": "Participation depends on understanding and convenience."
+  },
+  {
+    "id": "EH-GL710-107",
+    "gradeLevel": "GL 7–10",
+    "question": "Sewage connected to stormwater drain. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Environmental contamination and public health risks",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Environmental contamination and public health risks",
+    "explanation": "Sewage discharge exposes the public to disease."
+  },
+  {
+    "id": "EH-GL710-108",
+    "gradeLevel": "GL 7–10",
+    "question": "Mosquito spraying requested but stagnant water is widespread. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Eliminate breeding sites while maintaining targeted vector control measures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Eliminate breeding sites while maintaining targeted vector control measures",
+    "explanation": "Removing breeding sites addresses root cause."
+  },
+  {
+    "id": "EH-GL710-109",
+    "gradeLevel": "GL 7–10",
+    "question": "Facility says no prosecution yet so no action needed. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Compliance obligations exist regardless of whether prosecution has occurred",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Compliance obligations exist regardless of whether prosecution has occurred",
+    "explanation": "Compliance is mandatory without waiting for prosecution."
+  },
+  {
+    "id": "EH-GL710-110",
+    "gradeLevel": "GL 7–10",
+    "question": "Many minor violations cause degradation. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Cumulative environmental impact",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Cumulative environmental impact",
+    "explanation": "Small impacts can collectively become significant."
+  },
+  {
+    "id": "EH-GL1214-1",
+    "gradeLevel": "GL 12–14",
+    "question": "Conflicting market inspection reports. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Review the evidence, verify the findings, and reconcile inconsistencies before determining enforcement action",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Review the evidence, verify the findings, and reconcile inconsistencies before determining enforcement action",
+    "explanation": "Supervisory decisions require verified and consistent evidence."
+  },
+  {
+    "id": "EH-GL1214-2",
+    "gradeLevel": "GL 12–14",
+    "question": "Contractor meets collection targets but has complaints. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Overall service quality, compliance, and public health outcomes",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Overall service quality, compliance, and public health outcomes",
+    "explanation": "Performance includes outputs and public health outcomes."
+  },
+  {
+    "id": "EH-GL1214-3",
+    "gradeLevel": "GL 12–14",
+    "question": "School has high compliance score but diarrhoeal outbreak. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Conduct a targeted review of water, hygiene, and sanitation practices within the affected school",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Conduct a targeted review of water, hygiene, and sanitation practices within the affected school",
+    "explanation": "Disease may reveal risks not captured by scores."
+  },
+  {
+    "id": "EH-GL1214-4",
+    "gradeLevel": "GL 12–14",
+    "question": "Market revenue versus waste non-compliance. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The public health risks associated with continued non-compliance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The public health risks associated with continued non-compliance",
+    "explanation": "Public health must guide recommendation."
+  },
+  {
+    "id": "EH-GL1214-5",
+    "gradeLevel": "GL 12–14",
+    "question": "Abattoir closure recommendation but corrective measures started. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Review the adequacy of corrective actions before determining whether closure remains justified",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Review the adequacy of corrective actions before determining whether closure remains justified",
+    "explanation": "Decisions should consider violations and corrective action."
+  },
+  {
+    "id": "EH-GL1214-6",
+    "gradeLevel": "GL 12–14",
+    "question": "Odour complaints despite regulatory compliance. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Investigate nuisance conditions and identify additional mitigation options",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Investigate nuisance conditions and identify additional mitigation options",
+    "explanation": "Nuisance concerns can remain despite standards compliance."
+  },
+  {
+    "id": "EH-GL1214-7",
+    "gradeLevel": "GL 12–14",
+    "question": "Cholera outbreak across three districts. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Prioritize interventions based on outbreak severity, exposure risk, and available evidence",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Prioritize interventions based on outbreak severity, exposure risk, and available evidence",
+    "explanation": "Resources should follow risk and severity."
+  },
+  {
+    "id": "EH-GL1214-8",
+    "gradeLevel": "GL 12–14",
+    "question": "Officers report perfect compliance everywhere. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The validity and reliability of the inspection findings",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The validity and reliability of the inspection findings",
+    "explanation": "Perfect results may indicate reporting weakness."
+  },
+  {
+    "id": "EH-GL1214-9",
+    "gradeLevel": "GL 12–14",
+    "question": "Nitrates rising below limits. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Initiate further investigation and preventive intervention before contamination worsens",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Initiate further investigation and preventive intervention before contamination worsens",
+    "explanation": "Early intervention prevents worsening contamination."
+  },
+  {
+    "id": "EH-GL1214-10",
+    "gradeLevel": "GL 12–14",
+    "question": "River pollution across jurisdictions stalled. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Initiate inter-agency coordination and establish a clear framework for joint action",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Initiate inter-agency coordination and establish a clear framework for joint action",
+    "explanation": "Shared problems need coordinated action."
+  },
+  {
+    "id": "EH-GL1214-11",
+    "gradeLevel": "GL 12–14",
+    "question": "Two facilities ignore compliance notices. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Escalate enforcement action while documenting the failure to comply",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Escalate enforcement action while documenting the failure to comply",
+    "explanation": "Progressive enforcement follows ignored notices."
+  },
+  {
+    "id": "EH-GL1214-12",
+    "gradeLevel": "GL 12–14",
+    "question": "Market sanitation declining despite action. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Assess the effectiveness of current sanitation strategies and identify underlying causes of non-compliance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Assess the effectiveness of current sanitation strategies and identify underlying causes of non-compliance",
+    "explanation": "Supervisors should evaluate why interventions fail."
+  },
+  {
+    "id": "EH-GL1214-13",
+    "gradeLevel": "GL 12–14",
+    "question": "Suspected waterborne outbreak pending lab confirmation. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Implement precautionary control measures while investigations continue",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Implement precautionary control measures while investigations continue",
+    "explanation": "Credible risk justifies precautionary action."
+  },
+  {
+    "id": "EH-GL1214-14",
+    "gradeLevel": "GL 12–14",
+    "question": "Contractor meets schedule but violates safety. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Compliance with safety and environmental health requirements",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Compliance with safety and environmental health requirements",
+    "explanation": "Performance includes safety compliance."
+  },
+  {
+    "id": "EH-GL1214-15",
+    "gradeLevel": "GL 12–14",
+    "question": "Three schools suspected sanitation illness with limited resources. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Prioritize investigations based on available risk indicators and severity of reported illness",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Prioritize investigations based on available risk indicators and severity of reported illness",
+    "explanation": "Limited resources should target highest risk."
+  },
+  {
+    "id": "EH-GL1214-16",
+    "gradeLevel": "GL 12–14",
+    "question": "Facility improved after repeated violations. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Whether current conditions continue to pose a public health risk",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Whether current conditions continue to pose a public health risk",
+    "explanation": "Current risk and compliance should guide action."
+  },
+  {
+    "id": "EH-GL1214-17",
+    "gradeLevel": "GL 12–14",
+    "question": "Many smoke complaints with limited monitoring. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Focus on facilities with the highest potential public health impact",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Focus on facilities with the highest potential public health impact",
+    "explanation": "Risk-based prioritization is appropriate."
+  },
+  {
+    "id": "EH-GL1214-18",
+    "gradeLevel": "GL 12–14",
+    "question": "Officers classify similar violations differently. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Standardize assessment procedures and provide additional guidance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Standardize assessment procedures and provide additional guidance",
+    "explanation": "Consistency requires standard procedures."
+  },
+  {
+    "id": "EH-GL1214-19",
+    "gradeLevel": "GL 12–14",
+    "question": "High participation but little improvement. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Evaluate programme effectiveness and redesign interventions where necessary",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Evaluate programme effectiveness and redesign interventions where necessary",
+    "explanation": "Outcomes matter more than participation alone."
+  },
+  {
+    "id": "EH-GL1214-20",
+    "gradeLevel": "GL 12–14",
+    "question": "Overlapping agency responsibilities delay dumping response. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Establish a coordinated response framework with clearly defined responsibilities",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Establish a coordinated response framework with clearly defined responsibilities",
+    "explanation": "Coordination improves accountability."
+  },
+  {
+    "id": "EH-GL1214-21",
+    "gradeLevel": "GL 12–14",
+    "question": "Recurring violations after returning to compliance. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Review the root causes of recurring non-compliance and strengthen corrective measures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Review the root causes of recurring non-compliance and strengthen corrective measures",
+    "explanation": "Sustainable compliance needs root-cause control."
+  },
+  {
+    "id": "EH-GL1214-22",
+    "gradeLevel": "GL 12–14",
+    "question": "Inspection targets achieved but complaints increase. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Complaint trends may indicate weaknesses not captured by inspection statistics alone",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Complaint trends may indicate weaknesses not captured by inspection statistics alone",
+    "explanation": "Outputs should be assessed with outcomes."
+  },
+  {
+    "id": "EH-GL1214-23",
+    "gradeLevel": "GL 12–14",
+    "question": "Market sections vary in compliance. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Apply proportionate enforcement measures targeting the non-compliant sections while protecting public health",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Apply proportionate enforcement measures targeting the non-compliant sections while protecting public health",
+    "explanation": "Enforcement should be proportionate and targeted."
+  },
+  {
+    "id": "EH-GL1214-24",
+    "gradeLevel": "GL 12–14",
+    "question": "Two teams differ on prosecution vs agreement. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Compare the evidence supporting both recommendations before making a decision",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Compare the evidence supporting both recommendations before making a decision",
+    "explanation": "Decisions must be evidence-driven."
+  },
+  {
+    "id": "EH-GL1214-25",
+    "gradeLevel": "GL 12–14",
+    "question": "Limited staff for outbreak response. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Magnitude of public health risk and potential disease spread",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Magnitude of public health risk and potential disease spread",
+    "explanation": "Deployment should follow risk."
+  },
+  {
+    "id": "EH-GL1214-26",
+    "gradeLevel": "GL 12–14",
+    "question": "Contractor claims drainage work complete but community says blocked. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Conduct verification and reconcile reported activities with field conditions",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Conduct verification and reconcile reported activities with field conditions",
+    "explanation": "Performance claims need field verification."
+  },
+  {
+    "id": "EH-GL1214-27",
+    "gradeLevel": "GL 12–14",
+    "question": "School compliance deteriorates after inspections end. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Compliance was dependent on external oversight rather than institutional commitment",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Compliance was dependent on external oversight rather than institutional commitment",
+    "explanation": "Sustainable compliance requires ownership."
+  },
+  {
+    "id": "EH-GL1214-28",
+    "gradeLevel": "GL 12–14",
+    "question": "Abattoirs meet structures but waste complaints continue. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Review of operational waste management practices",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Review of operational waste management practices",
+    "explanation": "Operations determine environmental performance."
+  },
+  {
+    "id": "EH-GL1214-29",
+    "gradeLevel": "GL 12–14",
+    "question": "Air pollutants rising below limits. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Continue trend analysis and identify possible contributing sources",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Continue trend analysis and identify possible contributing sources",
+    "explanation": "Trend analysis detects emerging risk."
+  },
+  {
+    "id": "EH-GL1214-30",
+    "gradeLevel": "GL 12–14",
+    "question": "Complaint about inconsistent regulation. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Conduct a review of enforcement consistency and inspection procedures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Conduct a review of enforcement consistency and inspection procedures",
+    "explanation": "Consistency supports fairness and credibility."
+  },
+  {
+    "id": "EH-GL1214-31",
+    "gradeLevel": "GL 12–14",
+    "question": "Refuse reduced but rodent complaints unchanged. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Additional environmental factors contributing to rodent harbourage require investigation",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Additional environmental factors contributing to rodent harbourage require investigation",
+    "explanation": "Rodent problems may have other sources."
+  },
+  {
+    "id": "EH-GL1214-32",
+    "gradeLevel": "GL 12–14",
+    "question": "Food facility violations create high future contamination risk. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Evaluate whether the identified deficiencies create a sufficiently serious public health risk to justify immediate intervention",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Evaluate whether the identified deficiencies create a sufficiently serious public health risk to justify immediate intervention",
+    "explanation": "Action may be needed before harm occurs."
+  },
+  {
+    "id": "EH-GL1214-33",
+    "gradeLevel": "GL 12–14",
+    "question": "One issue must be prioritized this quarter. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The issue with the greatest potential public health impact",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The issue with the greatest potential public health impact",
+    "explanation": "Resource allocation should be risk-driven."
+  },
+  {
+    "id": "EH-GL1214-34",
+    "gradeLevel": "GL 12–14",
+    "question": "Contractor meets indicators but breaches compliance. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Strong operational performance may not compensate for repeated environmental violations",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Strong operational performance may not compensate for repeated environmental violations",
+    "explanation": "Compliance is part of performance."
+  },
+  {
+    "id": "EH-GL1214-35",
+    "gradeLevel": "GL 12–14",
+    "question": "River quality deteriorating over three years below standards. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Maintain routine monitoring and investigate emerging trends before exceedances occur",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Maintain routine monitoring and investigate emerging trends before exceedances occur",
+    "explanation": "Trends matter before standards are exceeded."
+  },
+  {
+    "id": "EH-GL1214-36",
+    "gradeLevel": "GL 12–14",
+    "question": "Outbreak has three plausible sources. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Implement control measures targeting all credible sources while investigations continue",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Implement control measures targeting all credible sources while investigations continue",
+    "explanation": "Public health action may proceed under uncertainty."
+  },
+  {
+    "id": "EH-GL1214-37",
+    "gradeLevel": "GL 12–14",
+    "question": "Higher penalties but declining compliance. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Whether the current enforcement model is influencing long-term compliance behaviour",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Whether the current enforcement model is influencing long-term compliance behaviour",
+    "explanation": "Supervisors should evaluate system effectiveness."
+  },
+  {
+    "id": "EH-GL1214-38",
+    "gradeLevel": "GL 12–14",
+    "question": "Odour nuisance despite technical compliance. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Whether the nuisance materially affects community well-being despite technical compliance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Whether the nuisance materially affects community well-being despite technical compliance",
+    "explanation": "Nuisance impacts also matter."
+  },
+  {
+    "id": "EH-GL1214-39",
+    "gradeLevel": "GL 12–14",
+    "question": "Different enforcement outcomes for similar violations. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Possible inconsistency in regulatory application",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Possible inconsistency in regulatory application",
+    "explanation": "Standards should be applied consistently."
+  },
+  {
+    "id": "EH-GL1214-40",
+    "gradeLevel": "GL 12–14",
+    "question": "Cholera response consumes nearly all resources. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The programme's impact on other environmental health priorities",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The programme's impact on other environmental health priorities",
+    "explanation": "Evaluation should consider resource implications."
+  },
+  {
+    "id": "EH-GL1214-41",
+    "gradeLevel": "GL 12–14",
+    "question": "Same compliance but different complaints and disease outcomes. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Environmental health outcomes should be considered alongside compliance statistics",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Environmental health outcomes should be considered alongside compliance statistics",
+    "explanation": "Outcomes matter with compliance statistics."
+  },
+  {
+    "id": "EH-GL1214-42",
+    "gradeLevel": "GL 12–14",
+    "question": "Good history but serious current violation. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The severity and potential consequences of the current violation",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The severity and potential consequences of the current violation",
+    "explanation": "Current serious risk carries major weight."
+  },
+  {
+    "id": "EH-GL1214-43",
+    "gradeLevel": "GL 12–14",
+    "question": "Mosquito spraying coverage high but malaria unchanged. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Whether spraying activities addressed the primary drivers of vector breeding",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Whether spraying activities addressed the primary drivers of vector breeding",
+    "explanation": "Evaluation should examine root drivers."
+  },
+  {
+    "id": "EH-GL1214-44",
+    "gradeLevel": "GL 12–14",
+    "question": "Communities differ by severity and population exposed. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Combined assessment of severity and population at risk",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Combined assessment of severity and population at risk",
+    "explanation": "Prioritization should consider both severity and exposure."
+  },
+  {
+    "id": "EH-GL1214-45",
+    "gradeLevel": "GL 12–14",
+    "question": "Favourable results but sampling documentation gaps. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The credibility and defensibility of the monitoring results",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The credibility and defensibility of the monitoring results",
+    "explanation": "Weak documentation undermines findings."
+  },
+  {
+    "id": "EH-GL1214-46",
+    "gradeLevel": "GL 12–14",
+    "question": "Complaint officer overlooked violations, no direct evidence yet. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Conduct an objective review of inspection records and supporting evidence",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Conduct an objective review of inspection records and supporting evidence",
+    "explanation": "Investigation should be fair and evidence-based."
+  },
+  {
+    "id": "EH-GL1214-47",
+    "gradeLevel": "GL 12–14",
+    "question": "Market improved but dumping increased nearby. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The intervention may have displaced rather than resolved the environmental problem",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The intervention may have displaced rather than resolved the environmental problem",
+    "explanation": "Unintended consequences matter."
+  },
+  {
+    "id": "EH-GL1214-48",
+    "gradeLevel": "GL 12–14",
+    "question": "Strong non-compliance evidence but weak damage linkage. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Whether available evidence can adequately support the proposed action",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Whether available evidence can adequately support the proposed action",
+    "explanation": "Enforcement needs defensible evidence."
+  },
+  {
+    "id": "EH-GL1214-49",
+    "gradeLevel": "GL 12–14",
+    "question": "Infrastructure improved but hygiene behaviour did not. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Behavioural change and health education interventions",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Behavioural change and health education interventions",
+    "explanation": "Infrastructure needs behavioural support."
+  },
+  {
+    "id": "EH-GL1214-50",
+    "gradeLevel": "GL 12–14",
+    "question": "Cholera, hazardous waste and flooding simultaneously. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Prioritize response based on urgency, severity, and potential public health consequences",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Prioritize response based on urgency, severity, and potential public health consequences",
+    "explanation": "Management requires risk-based prioritization."
+  },
+  {
+    "id": "EH-GL1516-1",
+    "gradeLevel": "GL 15–16",
+    "question": "Targets met but outcomes unchanged. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Weak alignment between programme outputs and strategic outcomes",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Weak alignment between programme outputs and strategic outcomes",
+    "explanation": "Targets without outcomes indicate strategic disconnect."
+  },
+  {
+    "id": "EH-GL1516-2",
+    "gradeLevel": "GL 15–16",
+    "question": "Funding supports only two initiatives. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Combined assessment of risk, population exposure, and potential consequences",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Combined assessment of risk, population exposure, and potential consequences",
+    "explanation": "Strategic allocation should follow risk and consequence."
+  },
+  {
+    "id": "EH-GL1516-3",
+    "gradeLevel": "GL 15–16",
+    "question": "Multi-jurisdiction pollution response fragmented. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Lack of integrated governance and coordination mechanisms",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Lack of integrated governance and coordination mechanisms",
+    "explanation": "Coordination mechanisms are essential."
+  },
+  {
+    "id": "EH-GL1516-4",
+    "gradeLevel": "GL 15–16",
+    "question": "Highest expenditure not best outcomes. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Programme effectiveness depends on more than resource levels alone",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Programme effectiveness depends on more than resource levels alone",
+    "explanation": "Effectiveness depends on management and efficiency."
+  },
+  {
+    "id": "EH-GL1516-5",
+    "gradeLevel": "GL 15–16",
+    "question": "Technical policy fails in implementation. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Mechanisms supporting implementation, accountability, and oversight",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Mechanisms supporting implementation, accountability, and oversight",
+    "explanation": "Implementation needs accountability systems."
+  },
+  {
+    "id": "EH-GL1516-6",
+    "gradeLevel": "GL 15–16",
+    "question": "Indicators deteriorate despite high compliance. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Compliance metrics may not fully capture environmental performance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Compliance metrics may not fully capture environmental performance",
+    "explanation": "Metrics must reflect real outcomes."
+  },
+  {
+    "id": "EH-GL1516-7",
+    "gradeLevel": "GL 15–16",
+    "question": "Repeated flood impacts over a decade. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Failure to address long-term risk reduction and resilience",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Failure to address long-term risk reduction and resilience",
+    "explanation": "Repeated disasters show weak resilience planning."
+  },
+  {
+    "id": "EH-GL1516-8",
+    "gradeLevel": "GL 15–16",
+    "question": "Evaluation based on inspection numbers. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Integrate outcome-based indicators into programme evaluation frameworks",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Integrate outcome-based indicators into programme evaluation frameworks",
+    "explanation": "Strategic evaluation should use outcomes."
+  },
+  {
+    "id": "EH-GL1516-9",
+    "gradeLevel": "GL 15–16",
+    "question": "Industrial development with cumulative risks. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Long-term environmental sustainability and risk management",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Long-term environmental sustainability and risk management",
+    "explanation": "Development must be balanced with sustainability."
+  },
+  {
+    "id": "EH-GL1516-10",
+    "gradeLevel": "GL 15–16",
+    "question": "Department responds well but prevents poorly. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Increased dependence on reactive management approaches",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Increased dependence on reactive management approaches",
+    "explanation": "Governance should be preventive."
+  },
+  {
+    "id": "EH-GL1516-11",
+    "gradeLevel": "GL 15–16",
+    "question": "Compliance high but water quality worsens. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Regulatory compliance indicators may not be adequately capturing environmental performance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Regulatory compliance indicators may not be adequately capturing environmental performance",
+    "explanation": "Compliance statistics may not reflect environmental quality."
+  },
+  {
+    "id": "EH-GL1516-12",
+    "gradeLevel": "GL 15–16",
+    "question": "Flood programme underfunds other sectors. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Whether the current resource allocation is creating strategic vulnerabilities in other environmental sectors",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Whether the current resource allocation is creating strategic vulnerabilities in other environmental sectors",
+    "explanation": "Leaders must consider opportunity costs."
+  },
+  {
+    "id": "EH-GL1516-13",
+    "gradeLevel": "GL 15–16",
+    "question": "Effective emergency response but weak risk identification. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Insufficient focus on proactive risk identification and prevention",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Insufficient focus on proactive risk identification and prevention",
+    "explanation": "Governance should anticipate risks."
+  },
+  {
+    "id": "EH-GL1516-14",
+    "gradeLevel": "GL 15–16",
+    "question": "Industrial expansion has manageable risks. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Approve subject to enforceable mitigation, monitoring, and accountability mechanisms",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Approve subject to enforceable mitigation, monitoring, and accountability mechanisms",
+    "explanation": "Development can proceed with safeguards."
+  },
+  {
+    "id": "EH-GL1516-15",
+    "gradeLevel": "GL 15–16",
+    "question": "Targets exceeded but public confidence declines. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Programme outputs may not reflect stakeholder experiences and expectations",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Programme outputs may not reflect stakeholder experiences and expectations",
+    "explanation": "Trust matters in governance."
+  },
+  {
+    "id": "EH-GL1516-16",
+    "gradeLevel": "GL 15–16",
+    "question": "Similar outcomes despite resource differences. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Management effectiveness and resource utilization may be influencing performance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Management effectiveness and resource utilization may be influencing performance",
+    "explanation": "Resource use quality matters."
+  },
+  {
+    "id": "EH-GL1516-17",
+    "gradeLevel": "GL 15–16",
+    "question": "Separate systems across agencies. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Fragmented decision-making that impairs coordinated response",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Fragmented decision-making that impairs coordinated response",
+    "explanation": "Fragmentation weakens response."
+  },
+  {
+    "id": "EH-GL1516-18",
+    "gradeLevel": "GL 15–16",
+    "question": "Urban success but rural/peri-urban failure. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Failure to adapt interventions to differing environmental and social contexts",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Failure to adapt interventions to differing environmental and social contexts",
+    "explanation": "Strategies need context adaptation."
+  },
+  {
+    "id": "EH-GL1516-19",
+    "gradeLevel": "GL 15–16",
+    "question": "Allocate among prevention options. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Potential reduction of long-term environmental and public health risks",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Potential reduction of long-term environmental and public health risks",
+    "explanation": "Strategic investment should reduce long-term risk."
+  },
+  {
+    "id": "EH-GL1516-20",
+    "gradeLevel": "GL 15–16",
+    "question": "Programme depends on exceptional managers. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Institutional systems should be strengthened to reduce dependence on specific individuals",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Institutional systems should be strengthened to reduce dependence on specific individuals",
+    "explanation": "Sustainable systems should not rely on individuals."
+  },
+  {
+    "id": "EH-GL1516-21",
+    "gradeLevel": "GL 15–16",
+    "question": "Compliance improved but quality marginal. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The policy may be improving regulatory performance without adequately influencing environmental conditions",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The policy may be improving regulatory performance without adequately influencing environmental conditions",
+    "explanation": "Regulatory performance is not the same as outcome impact."
+  },
+  {
+    "id": "EH-GL1516-22",
+    "gradeLevel": "GL 15–16",
+    "question": "Flood damage down but new urbanizing risks rise. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The programme may be reducing existing risks while allowing new risks to emerge elsewhere",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The programme may be reducing existing risks while allowing new risks to emerge elsewhere",
+    "explanation": "Planning must track shifting risks."
+  },
+  {
+    "id": "EH-GL1516-23",
+    "gradeLevel": "GL 15–16",
+    "question": "Large moderate benefit vs small high-risk benefit. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The balance between overall impact and protection of the most vulnerable populations",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The balance between overall impact and protection of the most vulnerable populations",
+    "explanation": "Allocation should consider impact and vulnerability."
+  },
+  {
+    "id": "EH-GL1516-24",
+    "gradeLevel": "GL 15–16",
+    "question": "Prosecutions rise but compliance unchanged. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Enforcement may be emphasizing punishment without sufficiently addressing drivers of non-compliance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Enforcement may be emphasizing punishment without sufficiently addressing drivers of non-compliance",
+    "explanation": "Sustainable compliance requires addressing drivers."
+  },
+  {
+    "id": "EH-GL1516-25",
+    "gradeLevel": "GL 15–16",
+    "question": "Conflicting agency reports during emergency. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Inconsistent situational awareness leading to poor decision-making",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Inconsistent situational awareness leading to poor decision-making",
+    "explanation": "Reliable information is critical."
+  },
+  {
+    "id": "EH-GL1516-26",
+    "gradeLevel": "GL 15–16",
+    "question": "Strong audits but high turnover. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Overdependence on individuals rather than institutional systems",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Overdependence on individuals rather than institutional systems",
+    "explanation": "Institutions should retain effectiveness despite turnover."
+  },
+  {
+    "id": "EH-GL1516-27",
+    "gradeLevel": "GL 15–16",
+    "question": "Sustainability targets but little resilience. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Climate resilience should be considered a core component of long-term sustainability planning",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Climate resilience should be considered a core component of long-term sustainability planning",
+    "explanation": "Sustainability includes future risks."
+  },
+  {
+    "id": "EH-GL1516-28",
+    "gradeLevel": "GL 15–16",
+    "question": "Recurring problems despite investment. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The possibility that interventions are treating symptoms rather than root causes",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The possibility that interventions are treating symptoms rather than root causes",
+    "explanation": "Persistent problems may reveal root causes."
+  },
+  {
+    "id": "EH-GL1516-29",
+    "gradeLevel": "GL 15–16",
+    "question": "Pollution control weak during growth. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The programme lacks adaptability to changing environmental pressures",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The programme lacks adaptability to changing environmental pressures",
+    "explanation": "Programmes must adapt to changing pressures."
+  },
+  {
+    "id": "EH-GL1516-30",
+    "gradeLevel": "GL 15–16",
+    "question": "Short-term visible vs long-term risk reduction. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Prioritize the option that delivers the greatest long-term strategic value",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Prioritize the option that delivers the greatest long-term strategic value",
+    "explanation": "Strategic leadership values long-term protection."
+  },
+  {
+    "id": "EH-GL1516-31",
+    "gradeLevel": "GL 15–16",
+    "question": "Urban flood losses reduced but peri-urban exposure rises. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Flood risk has likely been transferred rather than comprehensively reduced",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Flood risk has likely been transferred rather than comprehensively reduced",
+    "explanation": "Success should be measured across the whole risk landscape."
+  },
+  {
+    "id": "EH-GL1516-32",
+    "gradeLevel": "GL 15–16",
+    "question": "Stricter regulations but marginal air improvement. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Compliance metrics may be measuring regulatory activity more effectively than environmental outcomes",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Compliance metrics may be measuring regulatory activity more effectively than environmental outcomes",
+    "explanation": "Metrics must connect to outcomes."
+  },
+  {
+    "id": "EH-GL1516-33",
+    "gradeLevel": "GL 15–16",
+    "question": "Waste infrastructure investment but operational inefficiency primary. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Address operational weaknesses before committing major capital resources",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Address operational weaknesses before committing major capital resources",
+    "explanation": "Investments should target real constraints."
+  },
+  {
+    "id": "EH-GL1516-34",
+    "gradeLevel": "GL 15–16",
+    "question": "Response system overwhelmed at scale. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Limited scalability of emergency management systems",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Limited scalability of emergency management systems",
+    "explanation": "Resilience requires scalability."
+  },
+  {
+    "id": "EH-GL1516-35",
+    "gradeLevel": "GL 15–16",
+    "question": "Urban sanitation improves but informal settlements deteriorate. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Whether programme design adequately addresses differing community realities",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Whether programme design adequately addresses differing community realities",
+    "explanation": "Uniform interventions may fail in different contexts."
+  },
+  {
+    "id": "EH-GL1516-36",
+    "gradeLevel": "GL 15–16",
+    "question": "Policy sound but implementation varies. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Variations in leadership, accountability, and management may be influencing outcomes",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Variations in leadership, accountability, and management may be influencing outcomes",
+    "explanation": "Governance quality shapes implementation."
+  },
+  {
+    "id": "EH-GL1516-37",
+    "gradeLevel": "GL 15–16",
+    "question": "Programmes react but rarely anticipate. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Planning systems may be overly reactive and insufficiently forward-looking",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Planning systems may be overly reactive and insufficiently forward-looking",
+    "explanation": "Strategic governance should anticipate threats."
+  },
+  {
+    "id": "EH-GL1516-38",
+    "gradeLevel": "GL 15–16",
+    "question": "Industrial corridor grows with cumulative pressures. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Balancing economic development with long-term environmental carrying capacity",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Balancing economic development with long-term environmental carrying capacity",
+    "explanation": "Growth must respect environmental carrying capacity."
+  },
+  {
+    "id": "EH-GL1516-39",
+    "gradeLevel": "GL 15–16",
+    "question": "Agencies collect similar data but don't share. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Duplication and fragmentation of environmental intelligence",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Duplication and fragmentation of environmental intelligence",
+    "explanation": "Information fragmentation weakens decisions."
+  },
+  {
+    "id": "EH-GL1516-40",
+    "gradeLevel": "GL 15–16",
+    "question": "Improvements disappear when funding ends. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The programme may be achieving temporary gains without building sustainable capacity",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The programme may be achieving temporary gains without building sustainable capacity",
+    "explanation": "Sustainability requires local capacity."
+  },
+  {
+    "id": "EH-GL1516-41",
+    "gradeLevel": "GL 15–16",
+    "question": "More data but unchanged outcomes. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Data generation alone does not guarantee better environmental decision-making",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Data generation alone does not guarantee better environmental decision-making",
+    "explanation": "Data must guide action."
+  },
+  {
+    "id": "EH-GL1516-42",
+    "gradeLevel": "GL 15–16",
+    "question": "Targets measure activities not risk reduction. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Programme success may be overstated because activity measures are being mistaken for outcomes",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Programme success may be overstated because activity measures are being mistaken for outcomes",
+    "explanation": "Activity measures are not impact measures."
+  },
+  {
+    "id": "EH-GL1516-43",
+    "gradeLevel": "GL 15–16",
+    "question": "Repeated cholera despite response investment. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Strengthening long-term environmental sanitation and prevention systems",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Strengthening long-term environmental sanitation and prevention systems",
+    "explanation": "Prevention addresses underlying drivers."
+  },
+  {
+    "id": "EH-GL1516-44",
+    "gradeLevel": "GL 15–16",
+    "question": "Small facilities' cumulative pollution rises. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Risk management systems may be overlooking dispersed sources of environmental impact",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Risk management systems may be overlooking dispersed sources of environmental impact",
+    "explanation": "Small sources can collectively harm."
+  },
+  {
+    "id": "EH-GL1516-45",
+    "gradeLevel": "GL 15–16",
+    "question": "Fragmented complaint databases. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Fragmented information governance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Fragmented information governance",
+    "explanation": "Strategic decisions require integrated information."
+  },
+  {
+    "id": "EH-GL1516-46",
+    "gradeLevel": "GL 15–16",
+    "question": "Urban adaptation leaves rural losses. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Adaptation benefits may be unevenly distributed across vulnerable populations",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Adaptation benefits may be unevenly distributed across vulnerable populations",
+    "explanation": "Equitable risk reduction is necessary."
+  },
+  {
+    "id": "EH-GL1516-47",
+    "gradeLevel": "GL 15–16",
+    "question": "Emergencies rise despite response spending. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The balance between prevention and response may be strategically unsustainable",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The balance between prevention and response may be strategically unsustainable",
+    "explanation": "Rising emergencies may mean prevention is weak."
+  },
+  {
+    "id": "EH-GL1516-48",
+    "gradeLevel": "GL 15–16",
+    "question": "Digital system faster but compliance unchanged. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Administrative efficiency improved without addressing behavioural drivers of compliance",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Administrative efficiency improved without addressing behavioural drivers of compliance",
+    "explanation": "Efficiency alone may not change behaviour."
+  },
+  {
+    "id": "EH-GL1516-49",
+    "gradeLevel": "GL 15–16",
+    "question": "Service delivery improves but dumping persists. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "The strategy may be improving service delivery without addressing disposal behaviour",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "The strategy may be improving service delivery without addressing disposal behaviour",
+    "explanation": "Behavioural or systemic issues remain."
+  },
+  {
+    "id": "EH-GL1516-50",
+    "gradeLevel": "GL 15–16",
+    "question": "Fct risks addressed separately. What is the MOST appropriate environmental health decision or concern?",
+    "options": [
+      "Establish an integrated risk-governance framework linking planning, monitoring, and intervention efforts",
+      "Administrative convenience should be the primary consideration",
+      "Delay action until public pressure becomes unavoidable",
+      "Ignore the issue because no confirmed outbreak has occurred"
+    ],
+    "correctAnswer": "Establish an integrated risk-governance framework linking planning, monitoring, and intervention efforts",
+    "explanation": "Complex risks require coordinated governance."
+  }
+];
+
+let state={
+  candidateName:"",
+  gradeLevel:"",
+  questions:[],
+  answers:{},
+  visited:{},
+  currentIndex:0,
+  startTime:null,
+  endTime:null,
+  submitted:false,
+  submittedAt:null,
+  reviewing:false
+};
+let timerId=null;
+
+const $=id=>document.getElementById(id);
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function formatTime(ms){const s=Math.max(0,Math.ceil(ms/1000));return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
+function save(){localStorage.setItem("eda_phase1_preview_state",JSON.stringify(state))}
+function load(){try{const x=JSON.parse(localStorage.getItem("eda_phase1_preview_state"));if(x && x.startTime && !x.submitted){state=x;return true}}catch(e){}return false}
+function clearSaved(){localStorage.removeItem("eda_phase1_preview_state")}
+
+function renderBankCards(){
+  $("bankCards").innerHTML=Object.entries(bankProfiles).map(([gl,p])=>`<div class="bank" data-gl="${gl}"><h3>${gl}</h3><b>${p.title}</b><p class="meta">${p.focus}</p></div>`).join("");
+  document.querySelectorAll(".bank").forEach(card=>card.onclick=()=>{
+    state.gradeLevel=card.dataset.gl;
+    document.querySelectorAll(".bank").forEach(c=>c.classList.remove("selected"));
+    card.classList.add("selected");
+  });
+}
+
+function startExam(){
+  const name=$("candidateName").value.trim();
+  const pass=$("sessionPassword").value.trim();
+  if(!name){alert("Please enter candidate full name.");return}
+  if(!state.gradeLevel){alert("Please select a grade-level bank.");return}
+  if(pass!==CONFIG.sessionPassword){alert("Invalid session password for this preview. Use: premium");return}
+  const raw=QUESTION_BANK.filter(q=>q.gradeLevel===state.gradeLevel);
+  const randomized=shuffle(raw).map(q=>{
+    const opts=shuffle(q.options);
+    return {...q,options:opts,correctIndex:opts.indexOf(q.correctAnswer)};
+  });
+  state={...state,candidateName:name,questions:randomized,answers:{},visited:{0:true},currentIndex:0,startTime:Date.now(),endTime:Date.now()+CONFIG.examDurationMinutes*60*1000,submitted:false,submittedAt:null,reviewing:false};
+  save();
+  renderExam();
+}
+
+function renderExam(){
+  document.body.classList.add("compact-mode");
+  $("startScreen").classList.add("hidden");
+  $("reviewScreen").classList.add("hidden");
+  $("examScreen").classList.remove("hidden");
+  $("dashboard").classList.remove("hidden");
+  markVisited(state.currentIndex);
+  renderQuestion();
+  renderPalette();
+  updateDashboard();
+  startTimer();
+}
+
+function markVisited(i){state.visited[i]=true;save()}
+
+function renderQuestion(){
+  const q=state.questions[state.currentIndex];
+  $("questionMeta").textContent=`Question ${state.currentIndex+1} of ${state.questions.length}`;
+  $("questionText").textContent=q.question;
+  $("optionsBox").innerHTML=q.options.map((opt,i)=>{
+    const selected=state.answers[state.currentIndex]===i;
+    return `<div class="option ${selected?"selected":""}" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${opt}</span></div>`;
+  }).join("");
+  document.querySelectorAll(".option").forEach(o=>o.onclick=()=>{
+    state.answers[state.currentIndex]=Number(o.dataset.i);
+    save();
+    renderQuestion();
+    renderPalette();
+    updateDashboard();
+  });
+  $("prevBtn").disabled=state.currentIndex===0;
+  $("nextBtn").disabled=state.currentIndex===state.questions.length-1;
+}
+
+function renderPalette(){
+  $("paletteGrid").innerHTML=state.questions.map((_,i)=>{
+    let cls="";
+    if(state.answers[i]!==undefined) cls="answered";
+    else if(state.visited[i]) cls="visited";
+    if(i===state.currentIndex) cls+=" current";
+    return `<button class="pbtn ${cls}" data-i="${i}">${i+1}</button>`;
+  }).join("");
+  document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{
+    state.currentIndex=Number(b.dataset.i);
+    markVisited(state.currentIndex);
+    renderQuestion();
+    renderPalette();
+    updateDashboard();
+  });
+}
+
+function updateDashboard(){
+  const answered=Object.keys(state.answers).length;
+  $("dashName").textContent=state.candidateName || "Candidate";
+  $("dashGrade").textContent=state.gradeLevel || "GL";
+  $("dashProgress").textContent=`${answered}/${state.questions.length} Answered`;
+  $("dashTimer").textContent=formatTime(state.endTime-Date.now());
+}
+
+function startTimer(){
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    updateDashboard();
+    if(Date.now()>=state.endTime){submitExam(true)}
+  },500);
+}
+
+function move(delta){
+  const next=state.currentIndex+delta;
+  if(next<0||next>=state.questions.length)return;
+  state.currentIndex=next;
+  markVisited(next);
+  renderQuestion();
+  renderPalette();
+  updateDashboard();
+}
+
+function openSubmitModal(){
+  const total=state.questions.length;
+  const answered=Object.keys(state.answers).length;
+  const unanswered=total-answered;
+  $("submitSummary").innerHTML=`<div class="summary" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><b>${total}</b>Total Questions</div><div class="stat"><b>${answered}</b>Answered</div><div class="stat"><b>${unanswered}</b>Unanswered</div><div class="stat"><b>${formatTime(state.endTime-Date.now())}</b>Time Remaining</div></div>`;
+  $("submitModal").classList.remove("hidden");
+}
+
+function classify(p){
+  if(p>=80)return"Excellent";
+  if(p>=70)return"Very Good";
+  if(p>=60)return"Good";
+  if(p>=50)return"Fair";
+  return"Needs Improvement";
+}
+
+function calculate(){
+  let correct=0,wrong=0,unanswered=0;
+  state.questions.forEach((q,i)=>{
+    if(state.answers[i]===undefined) unanswered++;
+    else if(q.options[state.answers[i]]===q.correctAnswer) correct++;
+    else wrong++;
+  });
+  const percent=Math.round((correct/state.questions.length)*100);
+  return{correct,wrong,unanswered,percent,classification:classify(percent)};
+}
+
+function submitExam(auto=false){
+  if(state.submitted)return;
+  clearInterval(timerId);
+  state.submitted=true;
+  state.submittedAt=Date.now();
+  state.autoSubmitted=auto;
+  save();
+  $("submitModal").classList.add("hidden");
+  renderReview();
+}
+
+function renderReview(){
+  document.body.classList.add("compact-mode");
+  const r=calculate();
+  $("dashboard").classList.add("hidden");
+  $("examScreen").classList.add("hidden");
+  $("startScreen").classList.add("hidden");
+  $("reviewScreen").classList.remove("hidden");
+  $("reviewScreen").innerHTML=`
+    <h2>Examination Review</h2>
+    <p class="meta">Candidate: <b>${state.candidateName}</b> • Grade Level: <b>${state.gradeLevel}</b> • ${state.autoSubmitted?"Auto-submitted at 00:00":"Submitted by candidate"}</p>
+    <div class="summary">
+      <div class="stat"><b>${r.percent}%</b>Score</div>
+      <div class="stat"><b>${r.correct}</b>Correct</div>
+      <div class="stat"><b>${r.wrong}</b>Wrong</div>
+      <div class="stat"><b>${r.unanswered}</b>Unanswered</div>
+      <div class="stat"><b>${r.classification}</b>Performance</div>
+    </div>
+    <div class="notice">Phase 1 review is available for testing. Phase 2 will enforce 5-minute review expiry and permanent lock.</div>
+    ${state.questions.map((q,i)=>{
+      const ans=state.answers[i];
+      const picked=ans===undefined?null:q.options[ans];
+      const ok=picked===q.correctAnswer;
+      const cls=ans===undefined?"unanswered":ok?"correct":"wrong";
+      return `<div class="review-item ${cls}">
+        <b>Question ${i+1}</b>
+        <p>${q.question}</p>
+        ${q.options.map((o,j)=>{
+          let c=o===q.correctAnswer?"good":(j===ans && !ok?"bad":"");
+          return `<div class="ans ${c}"><b>${String.fromCharCode(65+j)}.</b> ${o}</div>`
+        }).join("")}
+        <p><b>Your answer:</b> ${picked??"Unanswered"}</p>
+        <p><b>Correct answer:</b> ${q.correctAnswer}</p>
+        <div class="explain"><b>Explanation:</b> ${q.explanation}</div>
+      </div>`
+    }).join("")}
+    <button class="primary" onclick="restartPreview()">Restart Preview</button>`;
+}
+
+function restartPreview(){
+  clearInterval(timerId);
+  clearSaved();
+  location.reload();
+}
+
+$("startBtn").onclick=startExam;
+$("prevBtn").onclick=()=>move(-1);
+$("nextBtn").onclick=()=>move(1);
+$("submitTopBtn").onclick=openSubmitModal;
+$("returnBtn").onclick=()=>$("submitModal").classList.add("hidden");
+$("confirmSubmitBtn").onclick=()=>submitExam(false);
+$("restartBtn").onclick=restartPreview;
+
+renderBankCards();
+if(load()){
+  state.endTime=Math.max(state.endTime, Date.now()+1000);
+  renderExam();
+}
+</script>
+</body>
+</html>
